@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>408 考前速成 · 6 天冲刺卡</title>
+<style>
+  @page { size: A4; margin: 12mm 10mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    color: #1a1a1a; font-size: 10.5pt; line-height: 1.55; margin: 0;
+    padding: 16px 18px; max-width: 900px;
+  }
+  h1 { font-size: 20pt; margin: 0 0 2px; letter-spacing: 1px; }
+  h2 {
+    font-size: 12.5pt; margin: 16px 0 6px; padding: 4px 8px;
+    background: #1f3a5f; color: #fff; border-radius: 4px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 10.8pt; margin: 10px 0 3px; color: #1f3a5f; page-break-after: avoid; }
+  .sub { color: #666; font-size: 9.5pt; margin-bottom: 10px; }
+  .lead { background: #f4f7fb; border-left: 4px solid #1f3a5f; padding: 8px 10px; border-radius: 4px; margin: 8px 0 12px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.6pt; }
+  th, td { border: 1px solid #c9d3e0; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #e8eef6; font-weight: 600; }
+  .card {
+    border: 1px solid #c9d3e0; border-radius: 5px; padding: 7px 9px; margin: 6px 0;
+    page-break-inside: avoid; background: #fff;
+  }
+  .card b.t { color: #b3261e; }
+  ul, ol { margin: 3px 0 3px 0; padding-left: 18px; }
+  li { margin: 1px 0; }
+  code { background: #f0f2f5; padding: 0 3px; border-radius: 3px; font-family: Menlo, Consolas, monospace; font-size: 9.5pt; }
+  .hi { background: #fff3b0; padding: 0 2px; }
+  .warn { color: #b3261e; font-weight: 600; }
+  .grid2 { display: flex; gap: 10px; }
+  .grid2 > div { flex: 1; }
+  .foot { margin-top: 14px; font-size: 8.8pt; color: #777; border-top: 1px dashed #ccc; padding-top: 6px; }
+  .pb { page-break-before: always; }
+  .tag { display: inline-block; background: #1f3a5f; color: #fff; font-size: 8pt; padding: 0 5px; border-radius: 3px; margin-right: 4px; vertical-align: 1px;}
+  .tag.ds{background:#2e7d32}.tag.co{background:#1565c0}.tag.os{background:#6a1b9a}.tag.cn{background:#c62828}
+</style>
+</head>
+<body>
+
+<h1>408 考前速成 · 6 天冲刺卡</h1>
+<div class="sub">12/13 → 12/18 ｜ 目标：选择稳 52+，大题每类拿 5–8 分框架分 ｜ 全科 85 保底</div>
+
+<div class="lead">
+<b>三条铁律</b><br>
+① <b>不再刷整套模考</b>。模考只在 12/17 做一次计时选择（40 分钟），其余全部按专题切块。<br>
+② <b>大题不空题</b>。写函数头、画图、写公式、写中间结果都给分；空着必 0。<br>
+③ <b>每天先"默写"再"看答案"</b>。合上书手写 1 道真题大题 → 红笔只标"漏了哪一步" → 只记那一步。
+</div>
+
+<h2>一、6 天日程（每天 408 约 3.5–4h，含 1h 选择速刷）</h2>
+<table>
+<tr><th style="width:52px">日期</th><th style="width:150px">主线（2.5h）</th><th>选择速刷（1h）</th><th style="width:150px">收尾（0.5h）</th></tr>
+<tr><td>12/13 六</td><td>数据结构 4 张卡：线性表 / 树 / 图 / 排序哈希</td><td>真题选择题 数据结构部分 2 套（20 题）</td><td>错题只抄题干关键词</td></tr>
+<tr><td>12/14 日</td><td>组成原理 4 张卡：Cache / 流水线 / 存储扩展 / 数据表示</td><td>选择：组成原理 2 套</td><td>Cache 地址划分手画 3 遍</td></tr>
+<tr><td>12/15 一</td><td>操作系统 4 张卡：PV / 页式 / 调度 / 磁盘文件</td><td>选择：OS 2 套</td><td>PV 三个经典模板默写</td></tr>
+<tr><td>12/16 二</td><td>计算机网络 1 张卡 + 选择高频（TCP/子网/时延）</td><td>选择：计网 2 套</td><td>子网划分 5 道快算</td></tr>
+<tr><td>12/17 三</td><td><b>整套真题计时</b>：选择 40min + 大题只写框架 90min</td><td>—</td><td>对答案，标"会做但写错"的题</td></tr>
+<tr><td>12/18 四</td><td><b>只看卡片 + 错题</b>，不写新题；下午过一遍 12 张模板</td><td>错题回看 30 题</td><td>早睡，22:30 上床</td></tr>
+</table>
+
+<h2>二、数据结构 <span class="tag ds">DS · 2 题 23 分 · 性价比最高</span></h2>
+
+<div class="card">
+<b class="t">卡 1｜顺序表 / 链表算法（必拿分骨架）</b>
+<ul>
+<li>答题格式：<code>函数头 + 参数含义注释 + 边界判断 + 主循环 + 返回</code>，最后<b>必写时间/空间复杂度</b>。</li>
+<li>常用套路：双指针（找中点/判环/倒数第 k）、就地逆置（头插法重建）、删除重复（有序表一趟比较）、合并两个有序表（尾插）。</li>
+<li>找第 k 小：<b>快速选择</b>，平均 O(n)，最坏 O(n²)；写不出细节就写"以首元素为枢轴划分，递归进入含第 k 小的一侧"。</li>
+<li>空间 O(1) 的题：只能用指针改写，<span class="warn">不许开数组/辅助链表</span>（给了辅助空间要求就明说）。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 2｜二叉树</b>
+<ul>
+<li>递归三要素：终止条件（空结点返回）、处理当前结点、递归左右。先/中/后序只差"处理"放在哪。</li>
+<li>层序：<b>队列</b>，入队根；出队访问并左右孩子入队。求树高/宽度都用层序 + 每层计数。</li>
+<li>BST 判定：<b>中序遍历必递增</b>（保存前驱比较），别用"左小右大"逐结点递归（会漏跨层）。</li>
+<li>WPL = Σ(叶权 × 深度)；哈夫曼编码：每次取最小两个合并，左 0 右 1，无前缀冲突。</li>
+<li>结点数关系：n₀ = n₂ + 1；n = n₀+n₁+n₂；完全二叉树高度 ⌈log₂(n+1)⌉。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 3｜图</b>
+<ul>
+<li>邻接表 DFS/BFS：O(V+E)；邻接矩阵：O(V²)。BFS 要用队列 + visited 数组。</li>
+<li>拓扑排序：算入度 → 入度 0 入栈 → 出栈删边减入度；<b>输出结点数 &lt; V 则有环</b>。</li>
+<li>Dijkstra：单源、不能有负权；每轮选 dist 最小的未定结点，松弛邻边；O(V²) 或堆优化 O(ElogV)。</li>
+<li>Prim（选点，O(V²)，适合稠密）vs Kruskal（选边 + 并查集，O(ElogE)，适合稀疏）。生成树必 V−1 条边。</li>
+<li>Floyd：三重循环 <code>k 在外层</code>，O(V³)，可有负权不能有负环。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 4｜排序过程表 + 哈希</b>
+<ul>
+<li>要求写"每趟结果"：快排（按枢轴划分，一趟后枢轴到位）、堆排（建大根堆后逐个换到末尾）、归并（两两合并）、冒泡（每趟最大值冒到末尾）。</li>
+<li>复杂度背诵：快排平均 O(nlogn) / 最坏 O(n²) / 空间 O(logn) / <span class="warn">不稳定</span>；堆排 O(nlogn)、建堆 O(n)、空间 O(1)、不稳定；归并 O(nlogn)、空间 O(n)、<span class="hi">稳定</span>；基数 O(d(n+r))、稳定。</li>
+<li>哈希：H(k)=k mod p（p 取小于表长的最大质数）；线性探测 ASL<sub>成功</sub> = Σ探测次数/m；ASL<sub>失败</sub> = Σ(从各位置探测到空位的次数)/p。</li>
+<li>装填因子 α = n/m；α 越大冲突越多，ASL 越大。</li>
+</ul>
+</div>
+
+<h2 class="pb">三、计算机组成原理 <span class="tag co">CO · 2 题 23 分</span></h2>
+
+<div class="card">
+<b class="t">卡 5｜Cache（最易拿分，画图必给分）</b>
+<ul>
+<li>地址划分：<code>| tag | 组号(行号) | 块内地址 |</code>。块内位数 = log₂(块大小)；直接映射组数 = 行数；N 路组相联组数 = 行数 / N。</li>
+<li>主存地址位数 = log₂(主存容量)；按字节编址时块内地址含字节偏移。</li>
+<li>平均访问时间：<code>Ta = h·Tc + (1−h)·(Tc + Tm)</code>（先查 Cache 再访主存）；若并行访问则 <code>Ta = h·Tc + (1−h)·Tm</code>。<b>看清题目是"先查后访"还是"同时访问"</b>。</li>
+<li>写策略：写直达 write-through（同时写 Cache 和主存，常配非写分配）；写回 write-back（只写 Cache，置脏位，替换时写回，常配写分配）。</li>
+<li>替换算法：LRU / FIFO / 随机；组相联才需要替换算法。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 6｜指令系统 / 流水线</b>
+<ul>
+<li>CPI：<code>CPI = Σ(CPIᵢ × 指令比例)</code>；MIPS = 主频(MHz) / CPI；执行时间 = 指令数 × CPI / 主频。</li>
+<li>k 段流水线执行 n 条指令（理想、无冒险）：<code>总周期 = k + (n−1)</code>；加速比 <code>S = n·k / (k+n−1)</code>，n→∞ 时趋近 k。</li>
+<li><b>时空图</b>：横轴时间（时钟周期），纵轴各段，每条指令画一条斜线；画出来就有一半分。</li>
+<li>三类冒险：结构（资源冲突）、数据（RAW，用转发/暂停）、控制（转移，用延迟槽/预测）。</li>
+<li>流水线寄存器：段间必须加锁存器保存中间结果。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 7｜存储器扩展（送分题）</b>
+<ul>
+<li>芯片数 = 总容量 ÷ 单片容量（统一单位，注意 1K=2¹⁰、1M=2²⁰）。</li>
+<li>位扩展：数据线不够 → 芯片并联，地址线共用；字扩展：容量不够 → 芯片串联，用高位地址译码片选。</li>
+<li>地址范围：起始地址 + 容量 − 1；十六进制末位对齐算更稳。</li>
+<li>片选：高位地址经译码器产生 <code>CS</code>；低位地址接芯片地址引脚。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 8｜数据表示 + 校验码</b>
+<ul>
+<li>补码范围：n 位 <code>−2ⁿ⁻¹ ~ 2ⁿ⁻¹−1</code>；补码 = 反码 + 1；<code>[−x]补 = [x]补 各位取反末位加 1</code>。</li>
+<li>溢出判断：<b>双符号位不同则溢出</b>（01 正溢 / 10 负溢）；或"同号相加结果异号"。</li>
+<li>IEEE 754：单精度 1+8+23，偏置 127；双精度 1+11+52，偏置 1023。规格化数尾数隐含前导 1；阶码全 0/全 1 是特殊值。</li>
+<li>真值换算：阶码 E = e + 127；尾数 M = 1.f；值 = (−1)ˢ × 1.f × 2^(E−127)。</li>
+<li>海明码：校验位 k 满足 <code>2ᵏ ≥ n + k + 1</code>；CRC：模 2 除法，余数即校验位。</li>
+</ul>
+</div>
+
+<h2 class="pb">四、操作系统 <span class="tag os">OS · 2 题 14 分</span></h2>
+
+<div class="card">
+<b class="t">卡 9｜PV 操作（背模板，几乎年年考）</b>
+<ul>
+<li>生产者—消费者：<code>mutex=1, empty=n, full=0</code>；生产者 <code>P(empty); P(mutex); 放; V(mutex); V(full);</code>；消费者 <code>P(full); P(mutex); 取; V(mutex); V(empty);</code>。</li>
+<li><span class="warn">顺序铁律：先 P 资源信号量，再 P 互斥量</span>；V 顺序无所谓。反了会死锁。</li>
+<li>读者—写者（读优先）：<code>mutex=1（保护 count）, rw=1（写锁）</code>；读者进入 <code>P(mutex); count++; if(count==1) P(rw); V(mutex);</code>。</li>
+<li>独木桥/理发师：本质都是"容量信号量 + 互斥量"，先写出资源数量再套模板。</li>
+<li>答题必须写：信号量定义 + 初值 + 每个进程的 P/V 序列。只写文字描述给分很少。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 10｜页式存储 / 虚拟内存</b>
+<ul>
+<li>逻辑地址 = 页号 + 页内偏移；页内偏移位数 = log₂(页面大小)。</li>
+<li>物理地址 = <code>页框号 × 页面大小 + 页内偏移</code>（不是页号！）。</li>
+<li>页表项数 = 2^(页号位数)；页表大小 = 页表项数 × 每项字节数；多级页表按"每页能存多少项"拆。</li>
+<li>缺页次数：按访问序列逐个查，<b>首次装入也算缺页</b>；置换算法 OPT（最优）/FIFO（有 Belady 异常）/LRU/CLOCK。</li>
+<li>有效访问时间：<code>EAT = 命中率×(TLB+访存) + 缺失率×(TLB+访存+访存)</code>，看清几级页表就加几次访存。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 11｜进程调度（甘特图 = 分数）</b>
+<ul>
+<li>画时间轴，标每个进程的开始/结束；<b>周转时间 = 完成时刻 − 到达时刻</b>；带权周转 = 周转 / 服务时间。</li>
+<li>FCFS：按到达顺序，非抢占。SJF：每次选服务时间最短（需知运行时间）。RR：时间片轮转，就绪队列 FIFO，<b>新到达的排在队尾</b>。</li>
+<li>平均周转时间 = Σ周转 / n；响应比 HRRN = (等待 + 服务) / 服务。</li>
+<li>多级反馈队列：时间片逐级加倍，最低级用 FCFS/RR。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 12｜磁盘 / 文件系统</b>
+<ul>
+<li>磁盘访问时间 = 寻道时间 + 旋转延迟（平均 = 半圈时间 = 30/转速(rpm) 秒）+ 传输时间。</li>
+<li>调度算法移动磁道数：FCFS（按请求顺序）、SSTF（每次最近的）、SCAN（电梯，单向到端点再折返）、C-SCAN（到端点直接回起点不算服务）。</li>
+<li>FAT：表项数 = 磁盘簇数；FAT 每项位数 = log₂(簇数)。</li>
+<li>索引结点：直接 + 一级/二级/三级间接；最大文件大小 = (直接块数 + 指针/块 × ...) × 块大小。</li>
+<li>空闲空间管理：位示图（第 i 字第 j 位 ↔ 块号 = i×字长 + j）、成组链接。</li>
+</ul>
+</div>
+
+<h2 class="pb">五、计算机网络 <span class="tag cn">CN · 1 题 10 分 · 套路最固定</span></h2>
+
+<div class="card">
+<b class="t">卡 13｜子网划分 / CIDR</b>
+<ul>
+<li>可用主机数 = 2^主机位 − 2（去掉网络地址和广播地址）；子网数 = 2^借位数。</li>
+<li>给 IP + 掩码：网络地址 = IP AND 掩码；广播地址 = 网络地址 + 主机位全 1。</li>
+<li>CIDR 聚合：把地址写成二进制，找<b>公共前缀</b>，前缀长度就是聚合后的 /n。</li>
+<li>判断是否同子网：两者分别与掩码 AND，结果相同则同子网。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 14｜TCP 序号 / 拥塞窗口（画折线图）</b>
+<ul>
+<li>三次握手：SYN(seq=x) → SYN+ACK(seq=y, ack=x+1) → ACK(seq=x+1, ack=y+1)；<b>SYN 和 FIN 各消耗 1 个序号</b>。</li>
+<li>拥塞控制：慢开始 cwnd 指数增长（1,2,4,8…）到 ssthresh → 拥塞避免线性 +1 → 超时：ssthresh = cwnd/2，cwnd = 1；快重传收到 3 个重复 ACK：ssthresh = cwnd/2，cwnd = ssthresh（快恢复）。</li>
+<li>发送窗口 = min(拥塞窗口, 接收窗口)；画 cwnd 随 RTT 的折线图，标出每个转折点。</li>
+<li>吞吐量 ≈ 窗口大小 / RTT。</li>
+</ul>
+</div>
+
+<div class="card">
+<b class="t">卡 15｜时延 / 以太网 / 路由</b>
+<ul>
+<li>发送时延 = 数据长度 / 带宽；传播时延 = 距离 / 传播速率（≈2×10⁸ m/s）；总时延 = 两者之和（+ 处理/排队）。</li>
+<li>CSMA/CD 最短帧长 = 2 × 传播时延 × 数据率（往返时间内发完，才能检测冲突）；以太网最小帧 64B。</li>
+<li>停止等待利用率 = 1 / (1 + 2a)，a = 传播时延/发送时延；GBN 窗口 ≤ 2ⁿ−1。</li>
+<li>路由：RIP 距离向量（跳数，最大 15）、OSPF 链路状态（Dijkstra）、BGP 路径向量（AS 间）。</li>
+<li>ARP 由 IP 查 MAC（同网段广播）；DHCP 四步 DORA；ICMP 是差错报告（ping/traceroute）。</li>
+</ul>
+</div>
+
+<h2 class="pb">六、选择题高频易错（考前只背这些）</h2>
+<table>
+<tr><th style="width:70px">科目</th><th>必记点</th></tr>
+<tr><td>DS</td><td>时间复杂度别只看循环层数（看执行次数）；稳定排序：插入、冒泡、归并、基数；二叉树 n₀=n₂+1；B 树所有叶在同一层；KMP next 数组从 0/1 起算看清题目</td></tr>
+<tr><td>CO</td><td>CPI 与 MIPS 关系；Cache 的"命中率"针对 CPU 访存次数；DRAM 需刷新、SRAM 不需；中断响应在<b>一条指令执行完后</b>；DMA 与中断的区别是"是否经 CPU"</td></tr>
+<tr><td>OS</td><td>进程是资源分配单位、线程是调度单位；用户态→内核态唯一途径是<b>中断/异常/系统调用</b>；死锁四个必要条件；页面置换 FIFO 有 Belady 异常；SPOOLing 是虚拟设备技术</td></tr>
+<tr><td>CN</td><td>OSI 七层 vs TCP/IP 四层对应；交换机工作在数据链路层、路由器在网络层；TCP 面向连接可靠、UDP 无连接；端口号 0–1023 熟知端口</td></tr>
+</table>
+
+<h2>七、考场策略（70 分大题怎么抢）</h2>
+<ol>
+<li><b>顺序</b>：先做 41/42（数据结构，套路最熟）→ 45/46（OS）→ 47（计网）→ 43/44（组成原理最难放最后）。</li>
+<li>每题先写 <b>3 行框架</b>（函数头 / 已知求什么 / 思路一句话），再补细节。哪怕算不出结果，公式和过程照写。</li>
+<li>画图题：Cache 地址划分、流水线时空图、页表、甘特图，<b>画了就有分</b>，别嫌麻烦。</li>
+<li>单位统一：K/M/G 与字节/位别混；地址写十六进制并标注范围。</li>
+<li>时间：选择 40–45 分钟（不会的先标记跳过），大题 90 分钟，留 10 分钟检查答题卡。</li>
+<li>最后 5 分钟：<b>所有空题填上能想到的公式/关键词</b>，绝不空白。</li>
+</ol>
+
+<div class="foot">
+408 考前速成卡 · 2026-12-13 生成 ｜ 配合《408 考点笔记》使用 ｜ 状态：选择稳 52+、大题每类 5–8 分框架分 → 全卷 85 保底
+</div>
+
+</body>
+</html>
