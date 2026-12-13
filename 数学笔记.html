@@ -357,12 +357,85 @@
 
 <div class="ch">
 <h3 id="sec6">5. 多元函数积分学（二重积分）</h3>
+
+<h4>① 核心定义 / 定理</h4>
 <ul>
-<li><span class="field">① 定义/定理：</span></li>
-<li><span class="field">② 必背公式：</span></li>
-<li><span class="field">③ 常考题型：</span></li>
-<li><span class="field">④ 易错点：</span></li>
+<li><b>定义</b>：\(\iint_D f(x,y)\,d\sigma=\lim\limits_{\lambda\to0}\sum\limits_{i=1}^{n}f(\xi_i,\eta_i)\Delta\sigma_i\)；\(f\ge0\) 时是<b>曲顶柱体体积</b>。</li>
+<li><b>性质</b>：线性、区域可加、保号性、估值定理 \(mA\le\iint_D f\le MA\)、中值定理 \(\iint_D f\,d\sigma=f(\xi,\eta)\cdot A_D\)。</li>
+<li><b>与记号无关</b>：\(\iint_D f(x,y)\,dxdy=\iint_D f(u,v)\,dudv\)（换元/轮换的底气）。</li>
+<li><b>可分离</b>：若 \(D=[a,b]\times[c,d]\) 且 \(f=g(x)h(y)\)，则 \(\iint_D f\,d\sigma=\left(\int_a^b g\right)\left(\int_c^d h\right)\)。</li>
 </ul>
+
+<h4>② 必背结论 — 二重积分的四条化简（先判这四条，再动笔）</h4>
+
+<p><b>结论 1｜对称性（对称区域 + 奇偶函数）</b>。设 \(D\) 对称，\(D_1\) 为其中一半：</p>
+<table>
+<tr><th style="width:190px">对称方式</th><th>被积函数满足</th><th>结果</th></tr>
+<tr><td>关于 <b>y 轴</b>对称<br>\((x,y)\in D\Leftrightarrow(-x,y)\in D\)</td><td>\(f(-x,y)=-f(x,y)\)（对 x 奇）</td><td>\(\iint_D f=0\)</td></tr>
+<tr><td></td><td>\(f(-x,y)=f(x,y)\)（对 x 偶）</td><td>\(\iint_D f=2\iint_{D_1} f\)，\(D_1\) 取 \(x\ge0\)</td></tr>
+<tr><td>关于 <b>x 轴</b>对称</td><td>\(f(x,-y)=-f(x,y)\)（对 y 奇）</td><td>\(0\)</td></tr>
+<tr><td></td><td>\(f(x,-y)=f(x,y)\)（对 y 偶）</td><td>\(2\iint_{D_1} f\)，\(D_1\) 取 \(y\ge0\)</td></tr>
+<tr><td>关于 <b>原点</b>对称</td><td>\(f(-x,-y)=-f(x,y)\)</td><td>\(0\)</td></tr>
+<tr><td></td><td>\(f(-x,-y)=f(x,y)\)</td><td>\(2\iint_{D_1} f\)（\(D_1\) 取右半或上半）</td></tr>
+</table>
+
+<p><b>结论 2｜轮换对称性</b>（区域关于 \(y=x\) 对称：\((x,y)\in D\Leftrightarrow(y,x)\in D\)）：</p>
+<ul>
+<li>\(\iint_D f(x,y)\,d\sigma=\iint_D f(y,x)\,d\sigma\)。</li>
+<li>推论（最常用）：\(\iint_D f(x,y)\,d\sigma=\dfrac12\iint_D\big[f(x,y)+f(y,x)\big]d\sigma\)。</li>
+<li>特例：\(\iint_D x^2\,d\sigma=\iint_D y^2\,d\sigma=\dfrac12\iint_D (x^2+y^2)\,d\sigma\)；同理 \(\iint_D x\,d\sigma=\iint_D y\,d\sigma\)。</li>
+<li>用法：被积函数里 \(x,y\) 不对称时，用轮换造对称再合并，\(\dfrac{x^2}{x^2+y^2}\) 这类题必用。</li>
+</ul>
+
+<p><b>结论 3｜形心（质心）公式</b>：\(D\) 面积为 \(A\)、形心 \((\bar x,\bar y)\)，则</p>
+<ul>
+<li>\(\iint_D x\,d\sigma=A\bar x\)，\(\iint_D y\,d\sigma=A\bar y\) —— <b>算不出积分时，查形心直接得答案</b>。</li>
+<li>常用形心：圆/椭圆/矩形/正多边形 → 几何中心；半圆 \((x^2+y^2\le R^2,y\ge0)\) 形心 \(\big(0,\tfrac{4R}{3\pi}\big)\)；三角形 → 顶点坐标平均值。</li>
+<li>反向用：\(\bar x=\dfrac{1}{A}\iint_D x\,d\sigma\) 求形心。</li>
+</ul>
+
+<p><b>结论 4｜换元（把复杂区域变简单）</b>：</p>
+<ul>
+<li><b>极坐标</b>：\(x=r\cos\theta,\ y=r\sin\theta\)，\(d\sigma=\boldsymbol{r}\,dr\,d\theta\) —— <span class="warn">那个 r 绝对不能丢</span>。圆域、圆环、扇形、扇环、\(x^2+y^2\) 型被积函数一律优先。</li>
+<li><b>平移</b>：\(D:(x-a)^2+(y-b)^2\le R^2\) → 令 \(u=x-a,v=y-b\)，雅可比 \(|J|=1\)，\(d\sigma=du\,dv\)。</li>
+<li><b>椭圆代换</b>：\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1\) → \(x=ar\cos\theta,y=br\sin\theta\)，\(|J|=abr\)，面积 \(\pi ab\)。</li>
+<li><b>一般代换</b>：\(x=x(u,v),y=y(u,v)\)，\(d\sigma=\left|\dfrac{\partial(x,y)}{\partial(u,v)}\right|du\,dv\)；<b>先用新变量算区域边界</b>，再算雅可比。</li>
+</ul>
+
+<h4>② 必背公式 — 高频定值（记牢可秒杀选择）</h4>
+<table>
+<tr><th>区域</th><th>被积函数</th><th>结果</th></tr>
+<tr><td>\(x^2+y^2\le R^2\)</td><td>\(1\)</td><td>\(\pi R^2\)</td></tr>
+<tr><td></td><td>\(x,\ y\)</td><td>\(0\)（对称）</td></tr>
+<tr><td></td><td>\(x^2\)（或 \(y^2\)）</td><td>\(\dfrac{\pi R^4}{4}\)</td></tr>
+<tr><td></td><td>\(x^2+y^2\)</td><td>\(\dfrac{\pi R^4}{2}\)</td></tr>
+<tr><td></td><td>\(\sqrt{x^2+y^2}\)</td><td>\(\dfrac{2\pi R^3}{3}\)</td></tr>
+<tr><td>\(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}\le1\)</td><td>\(1\)</td><td>\(\pi ab\)</td></tr>
+<tr><td>\([0,a]\times[0,b]\)</td><td>\(1\)</td><td>\(ab\)</td></tr>
+</table>
+
+<h4>③ 常考题型</h4>
+<ul>
+<li><b>交换积分次序</b>：画出积分区域 → 重新用另一方向描述（上下限必换）→ X 型与 Y 型互转。\(\int_0^1dx\int_x^1 f\,dy=\int_0^1dy\int_0^y f\,dx\)。</li>
+<li><b>直角坐标 ↔ 极坐标</b>：圆、圆环、\(\sqrt{x^2+y^2}\)、\(e^{x^2+y^2}\)、\(\arctan\frac{y}{x}\) → 极坐标。</li>
+<li><b>对称性化简</b>：先拆 \(D\) 成对称块，把奇函数部分判成 0，只算偶的那一半。</li>
+<li><b>轮换合并</b>：被积函数形如 \(\frac{x}{x+y}\)、\(\frac{x^2}{x^2+y^2}\)，\(D\) 关于 \(y=x\) 对称。</li>
+<li><b>求形心/质心</b>、<b>由形心反求积分</b>。</li>
+<li><b>二重积分的不等式/估值/比较大小</b>（选择题）：用保号性、估值定理、中值定理。</li>
+</ul>
+
+<div class="warn">
+<b>④ 易错点</b>
+<ul>
+<li><b>极坐标漏乘 r</b>（\(d\sigma=r\,dr\,d\theta\)），一漏必错，考完就哭。</li>
+<li><b>对称性用错方向</b>：区域关于 y 轴对称，要看 \(f\) 对 <b>x</b> 的奇偶；关于 x 轴对称，看对 <b>y</b> 的奇偶。反了就全错。</li>
+<li><b>“2 倍”漏写或写成 4 倍</b>：一半区域是 \(D_1\)，整个是 \(2\iint_{D_1}\)；只有同时关于两轴对称且 \(f\) 双偶才是 4 倍（如 \(\iint_{|x|+|y|\le1}x^2y^2\)）。</li>
+<li><b>轮换对称要求区域本身对称</b>，区域不对称（如三角形 \(x\ge0,y\ge0,x+y\le1\) 是<u>对称的</u>，但 \(0\le x\le1,0\le y\le x\) 不是）不能乱用。</li>
+<li><b>交换次序忘记改上下限</b>，或没画图就硬换 → 边界判断错。务必先画区域草图。</li>
+<li><b>被积函数有奇点</b>（如 \(\frac{1}{x^2+y^2}\) 在原点）不能直接用中值定理/对称消去，要看是否收敛。</li>
+<li>常数可提出：\(\iint_D c\,d\sigma=c\cdot A_D\)，别把它塞进积分里算。</li>
+</ul>
+</div>
 </div>
 
 <div class="ch">
