@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数据结构速记 · 图 / 树 / 查找</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--line:#e2e8f0;--txt:#1f2937;--mut:#6b7280;--ds:#2c5c8a;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--txt);line-height:1.65;-webkit-text-size-adjust:100%;}
+header{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,#1f3b57,#2c5c8a);
+  color:#fff;padding:14px 18px 12px;box-shadow:0 2px 10px rgba(0,0,0,.12);}
+header h1{margin:0;font-size:18px;letter-spacing:.5px;}
+header .sub{font-size:12px;opacity:.88;margin-top:5px;}
+.wrap{max-width:900px;margin:0 auto;padding:12px 12px 90px;}
+.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0;
+  box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:13.5px;}
+.toc b{color:var(--ds);}
+.toc ol{margin:6px 0 0;padding-left:20px;}
+.toc a{color:#334155;text-decoration:none;border-bottom:1px dashed #cbd5e1;}
+h2{font-size:16px;color:#fff;background:var(--ds);margin:22px 0 10px;padding:9px 14px;
+  border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+h2.g{background:#2c6a5c;} h2.h{background:#6a2c8a;}
+h3{font-size:14.5px;color:#22384d;margin:16px 0 6px;padding-left:9px;border-left:4px solid var(--ds);}
+h2.g + h3{border-left-color:#2c6a5c;} h2.h + h3{border-left-color:#6a2c8a;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 15px;
+  margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+p{margin:5px 0;font-size:13.6px;}
+ul,ol{margin:5px 0;padding-left:20px;}
+li{margin:3px 0;font-size:13.6px;}
+b{color:#0f2b45;}
+.hl{background:#fff3b0;padding:0 2px;border-radius:2px;}
+.bad{color:#b3261e;font-weight:600;}
+code{font-family:"DejaVu Sans Mono",Menlo,monospace;background:#eef2f7;color:#b0483a;
+  padding:1px 5px;border-radius:4px;font-size:12.5px;}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12.6px;}
+th,td{border:1px solid #c9d3e0;padding:5px 7px;text-align:center;vertical-align:middle;}
+th{background:#e8eef6;font-weight:600;color:#1f3b57;}
+td.l{text-align:left;}
+.key{background:#fffaf0;border:1px solid #f0dcc0;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13.3px;}
+.key b{color:#b06a1f;}
+.warn{background:#fdeceb;border:1px solid #f3c9c6;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13.3px;}
+.warn b{color:#b3261e;}
+.tip{background:#eef4fa;border:1px solid #d5e3f0;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px;color:#42566b;}
+details{background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:7px 12px;margin:6px 0;}
+details summary{cursor:pointer;font-size:13.4px;font-weight:600;color:#22384d;}
+details[open] summary{margin-bottom:5px;}
+details p{color:#334155;}
+.mono{font-family:"DejaVu Sans Mono",Menlo,monospace;font-size:12.4px;line-height:1.5;white-space:pre;overflow-x:auto;
+  background:#0f2233;color:#d8e6f2;border-radius:8px;padding:10px 12px;margin:8px 0;}
+footer{text-align:center;color:#9aa4af;font-size:11px;padding:18px;}
+@media(max-width:520px){header h1{font-size:16.5px;} p,li{font-size:13px;} table{font-size:11.8px;}
+  th,td{padding:4px 5px;} .mono{font-size:11.4px;}}
+</style>
+<link rel="stylesheet" href="assets/schedule.css?v=6">
+</head><body>
+<header>
+  <h1>数据结构速记 · 图 / 树 / 查找</h1>
+  <div class="sub">按 12/14 手写考点单整理 ｜ 复杂度 + 模板 + 易错点，一页过一遍</div>
+</header>
+<div class="wrap">
+
+<div class="toc"><b>📑 本页目录</b>
+<ol>
+<li><a href="#g1">图的存储与遍历</a></li>
+<li><a href="#g2">最小生成树 Prim / Kruskal</a></li>
+<li><a href="#g3">最短路径 Dijkstra / Floyd</a></li>
+<li><a href="#g4">拓扑排序 · 关键路径</a></li>
+<li><a href="#g5">图的性质与边数上界</a></li>
+<li><a href="#t1">二叉树 5 个性质</a></li>
+<li><a href="#t2">遍历与序列还原</a></li>
+<li><a href="#t3">树、森林 ↔ 二叉树</a></li>
+<li><a href="#t4">哈夫曼树与编码</a></li>
+<li><a href="#t5">平衡二叉树 AVL 四种旋转</a></li>
+<li><a href="#s1">散列表：构造 + 冲突处理</a></li>
+<li><a href="#s2">ASL 成功 / 失败（完整例题）</a></li>
+<li><a href="#self">5 分钟自测（10 题）</a></li>
+</ol></div>
+
+<div class="card">
+<b>⏱ 复杂度总表（选择题直接对表，别现场推）</b>
+<table>
+<tr><th>算法</th><th>时间复杂度</th><th>空间</th><th>适用 / 关键条件</th></tr>
+<tr><td class="l">BFS / DFS（邻接表）</td><td>O(n+e)</td><td>O(n)</td><td>需 visited 数组；BFS 用队列</td></tr>
+<tr><td class="l">BFS / DFS（邻接矩阵）</td><td>O(n²)</td><td>O(n)</td><td>矩阵找邻接点要扫一行</td></tr>
+<tr><td class="l">Prim</td><td>O(n²)</td><td>O(n)</td><td><b>稠密图</b>，与边数无关</td></tr>
+<tr><td class="l">Kruskal</td><td>O(e·log e)</td><td>O(e)</td><td><b>稀疏图</b>，并查集判环</td></tr>
+<tr><td class="l">Dijkstra</td><td>O(n²) / 堆 O(e·log n)</td><td>O(n)</td><td>单源、<span class="bad">不能有负权</span></td></tr>
+<tr><td class="l">Floyd</td><td>O(n³)</td><td>O(n²)</td><td>多源、可有负权、<span class="bad">不能有负环</span></td></tr>
+<tr><td class="l">拓扑排序</td><td>O(n+e)</td><td>O(n)</td><td>有向无环图 AOV</td></tr>
+<tr><td class="l">关键路径</td><td>O(n+e)</td><td>O(n+e)</td><td>AOE 网，正/逆拓扑各一遍</td></tr>
+<tr><td class="l">散列查找</td><td>平均 O(1)</td><td>O(m)</td><td>ASL 只与装填因子 α 有关</td></tr>
+<tr><td class="l">折半查找</td><td>O(log₂n)</td><td>O(1)</td><td>仅限<b>有序顺序表</b></td></tr>
+</table>
+</div>
+
+<h2 id="g1">一、图的存储与遍历</h2>
+
+<h3>1. 四种存储结构</h3>
+<div class="card">
+<table>
+<tr><th>结构</th><th>空间</th><th>适用</th><th>考点</th></tr>
+<tr><td class="l">邻接矩阵</td><td>O(n²)</td><td>稠密图</td><td>无向图矩阵<b>对称</b>；第 i 行非零个数 = 顶点 i 的度；有向图第 i 行 = 出度，第 i 列 = 入度</td></tr>
+<tr><td class="l">邻接表</td><td>O(n+e)</td><td>稀疏图</td><td>无向图边结点数 = 2e；有向图只存出边，求入度需<b>逆邻接表</b></td></tr>
+<tr><td class="l">十字链表</td><td>O(n+e)</td><td>有向图</td><td>同时能求出度 + 入度</td></tr>
+<tr><td class="l">邻接多重表</td><td>O(n+e)</td><td>无向图</td><td>一条边只存一个结点，删边方便</td></tr>
+</table>
+<div class="tip">矩阵存无向图，空间 O(n²)、判两点是否相邻 O(1)；邻接表判相邻最坏 O(n)。<b>「O(n²) 是邻接矩阵、O(n+e) 是邻接表」</b>——选择题就考这一句。</div>
+</div>
+
+<h3>2. BFS 与 DFS</h3>
+<div class="card">
+<ul>
+<li><b>BFS（广度优先）</b>：<code>队列</code> + <code>visited[]</code>。出队一个 → 访问 → 所有未访问邻接点入队。<b>无权图的最短路径</b>（边数最少）就用 BFS。</li>
+<li><b>DFS（深度优先）</b>：递归或<code>栈</code>，能写出 DFS 序列、DFS 生成树。</li>
+<li>邻接表 O(n+e)；邻接矩阵 O(n²)。<b>BFS 树高度 = 最短路径长度</b>。</li>
+<li>遍历一次能访问全部顶点 ⟺ 图<b>连通</b>（无向）/ 强连通（有向）。</li>
+<li>连通分量个数：从每个未访问点起一次遍历，计数即分量数。</li>
+</ul>
+<div class="warn"><b>易错：</b>邻接表的 BFS 序列<b>不唯一</b>（取决于邻接点存放顺序）；DFS 递归深度 = 顶点数，可能栈溢出。邻接矩阵的 BFS 序列取决于顶点编号顺序。</div>
+</div>
+
+<h3>3. 图的遍历与连通性判定</h3>
+<div class="card">
+<ul>
+<li><b>无向图</b>：DFS/BFS 一次遍历到的顶点数 = 该连通分量大小。</li>
+<li><b>有向图</b>：从某点出发能到全部点 = 该点可达所有点；<b>强连通</b>要求双向可达。</li>
+<li>n 个顶点的连通图至少 <b>n−1</b> 条边；n 个顶点的<b>强连通</b>有向图至少 <b>n</b> 条边（构成一个环）。</li>
+<li>n 个顶点、e 条边的无向图，要保证连通，e 至少 C(n−1,2)+1 = (n−1)(n−2)/2 + 1。</li>
+</ul>
+</div>
+
+<h2 class="g" id="g2">二、最小生成树 Prim / Kruskal</h2>
+<div class="card">
+<table>
+<tr><th></th><th>Prim（普里姆）</th><th>Kruskal（克鲁斯卡尔）</th></tr>
+<tr><td class="l">思路</td><td class="l"><b>选点</b>：从一个顶点起，每次挑连接「已选集合 / 未选集合」的最小边</td><td class="l"><b>选边</b>：全部边按权升序，逐条取，<b>用并查集判是否成环</b></td></tr>
+<tr><td class="l">时间</td><td>O(n²)</td><td>O(e·log e)</td></tr>
+<tr><td class="l">适合</td><td>稠密图（边多）</td><td>稀疏图（边少）</td></tr>
+<tr><td class="l">数据结构</td><td>lowcost[] 数组</td><td>边表 + 并查集</td></tr>
+</table>
+<div class="key"><b>必背结论：</b>
+<ul>
+<li>生成树边数恒为 <b>n−1</b>；生成树代价 = 边权之和。</li>
+<li>MST <b>不唯一</b>（存在等权边时），但<b>MST 的总权值唯一</b>。</li>
+<li>若所有边权互不相同 → MST <b>唯一</b>。</li>
+<li>MST 中<b>权值最大的边不一定唯一</b>；但「最小权边必在某棵 MST 中」成立。</li>
+<li>两个算法都基于<b>贪心</b>，都要求图<b>连通</b>；不连通只能得「最小生成森林」。</li>
+</ul></div>
+<div class="warn"><b>易错：</b>Prim 的复杂度与 e 无关（O(n²) 靠邻接矩阵）；Kruskal 与 n 无关、和 e 有关。选择题常问「稠密图用哪个」→ <b>Prim</b>。</div>
+</div>
+
+<h2 class="g" id="g3">三、最短路径 Dijkstra / Floyd</h2>
+<div class="card">
+<h3 style="margin-top:4px">Dijkstra（单源）</h3>
+<ul>
+<li>维护 <code>dist[]</code> + <code>S[]</code>（已确定集合）。每轮从 V−S 中取 dist 最小者 u 加入 S，再用 u <b>松弛</b>邻边：<code>dist[v] = min(dist[v], dist[u]+w(u,v))</code>。</li>
+<li>O(n²)（邻接矩阵）；堆优化 O(e·log n)。</li>
+<li><span class="bad">不能有负权边</span>——负权会让「已确定」的结论失效。</li>
+</ul>
+<h3>Floyd（多源，每对顶点）</h3>
+<ul>
+<li>三重循环，<b>k（中转点）必须在最外层</b>：
+<div class="mono">for k in 1..n:
+    for i in 1..n:
+        for j in 1..n:
+            if A[i][j] &gt; A[i][k] + A[k][j]:
+                A[i][j] = A[i][k] + A[k][j]</div></li>
+<li>O(n³)、空间 O(n²)；允许负权，<b>不允许负环</b>（负环则 A[i][i] &lt; 0）。</li>
+</ul>
+<div class="key"><b>三句话记住：</b>① 无权图最短路径 → <b>BFS</b>；② 单源带权非负 → <b>Dijkstra</b>；③ 多源 / 有负权 → <b>Floyd</b>。</div>
+<div class="warn"><b>易错：</b>Dijkstra 求出的路径是「当前最短」，一次运行可得到<b>源点到所有点</b>的最短路径与长度；Floyd 的 k 写在内层会算错（这是最爱考的点）。</div>
+</div>
+
+<h2 class="g" id="g4">四、拓扑排序 · 关键路径</h2>
+<div class="card">
+<h3 style="margin-top:4px">拓扑排序（AOV 网：顶点表示活动）</h3>
+<ul>
+<li>步骤：统计入度 → 入度为 0 的入栈 → 出栈输出、删其出边、邻点入度 −1、减到 0 就入栈。</li>
+<li><b>输出顶点数 &lt; n ⟹ 图中有环</b>（这是判环的标准写法）。</li>
+<li>存在拓扑序列 ⟺ 有向图<b>无环</b>；序列可能<b>不唯一</b>。O(n+e)。</li>
+<li>逆拓扑排序：用出度为 0 + DFS 收尾，关键路径求 vl 时用。</li>
+</ul>
+<h3>关键路径（AOE 网：边表示活动，权 = 持续时间）</h3>
+<div class="mono">① 正拓扑求 ve(最早开始)：ve[源]=0，ve[j]=max{ve[i]+w(i,j)}
+② 逆拓扑求 vl(最迟开始)：vl[汇]=ve[汇]，vl[i]=min{vl[j]-w(i,j)}
+③ 活动 a=&lt;i,j&gt;：e = ve[i]， l = vl[j] - w(i,j)
+④ 时间余量 d = l - e ；d = 0 的活动即关键活动</div>
+<ul>
+<li>关键路径 = 从源点到汇点<b>路径长度最长</b>的路径，长度 = 工程最短工期。</li>
+<li>关键路径可能<b>不唯一</b>；加快某个关键活动，工期<b>不一定</b>缩短（可能变成非关键）。</li>
+<li>ve 取 <b>max</b>、vl 取 <b>min</b>，别记反。</li>
+</ul>
+<div class="warn"><b>易错：</b>「关键活动延期 → 整个工程延期」成立；「关键活动缩短 → 工期缩短」<span class="bad">不成立</span>（可能另一条关键路径接管）。</div>
+</div>
+
+<h2 class="g" id="g5">五、图的性质与边数上界</h2>
+<div class="card">
+<table>
+<tr><th>项目</th><th>无向图</th><th>有向图</th></tr>
+<tr><td class="l">边数上界（简单图）</td><td>n(n−1)/2</td><td>n(n−1)</td></tr>
+<tr><td class="l">度与边</td><td>Σdeg = 2e</td><td>Σ入度 = Σ出度 = e</td></tr>
+<tr><td class="l">连通所需最少边</td><td>n−1</td><td>强连通：n</td></tr>
+<tr><td class="l">完全图边数</td><td>n(n−1)/2</td><td>n(n−1)</td></tr>
+</table>
+<ul>
+<li>无向图<b>度之和必为偶数</b>；奇度顶点个数必为偶数。</li>
+<li>n 个顶点 e 条边的无向图，若 e &gt; C(n−1,2)，则必连通。</li>
+<li>有向图：顶点的<b>出度 = 邻接表该行结点数</b>；入度需逆邻接表。</li>
+<li>树 = 连通无环图（n−1 条边），是<b>边数最少的连通图</b>；也等于「极大无环图」。</li>
+<li>生成森林：非连通图各连通分量的生成树集合，边数 = n − k（k 为连通分量数）。</li>
+</ul>
+</div>
+
+<h2 id="t1">六、二叉树 5 个性质（必背）</h2>
+<div class="card">
+<ol>
+<li>第 i 层最多 <b>2^(i−1)</b> 个结点（i ≥ 1）。</li>
+<li>深度为 k 的二叉树最多 <b>2^k − 1</b> 个结点（满二叉树）。</li>
+<li><b>n₀ = n₂ + 1</b>（叶子数 = 度为 2 的结点数 + 1）。推导：n = n₀+n₁+n₂ = 总度数+1 = n₁+2n₂+1。</li>
+<li>n 个结点的<b>完全二叉树</b>深度 = <b>⌈log₂(n+1)⌉</b> = ⌊log₂n⌋ + 1。</li>
+<li>完全二叉树按层序从 1 编号：结点 i 的左孩子 <b>2i</b>、右孩子 <b>2i+1</b>、父结点 <b>⌊i/2⌋</b>；i &gt; ⌊n/2⌋ 的结点全是<b>叶子</b>。</li>
+</ol>
+<div class="key"><b>常用推论：</b>
+<ul>
+<li>n 个结点的树，边数 = n−1，度数之和 = n−1。</li>
+<li>完全二叉树中，若 n 为偶数 → 有 1 个度为 1 的结点；n 为奇数 → 度为 1 的结点为 0 个。</li>
+<li>叶子数 = ⌈n/2⌉（完全二叉树）。</li>
+<li>n₀ = n₂+1 对<b>任何</b>二叉树都成立（不只是完全二叉树）。</li>
+</ul></div>
+<div class="warn"><b>易错：</b>「深度为 k 的二叉树最少有 k 个结点」（每层一个，一条链）；「n 个结点的二叉树高度范围：⌈log₂(n+1)⌉ ~ n」。</div>
+</div>
+
+<h2 id="t2">七、遍历与序列还原</h2>
+<div class="card">
+<ul>
+<li><b>先序</b> NLR ／ <b>中序</b> LNR ／ <b>后序</b> LRN ／ <b>层序</b>（队列）——差别只在「访问根」放在哪。</li>
+<li><b>由两种序列还原二叉树：</b>
+  <ul>
+  <li>先序 + 中序 ✔（先序首元素 = 根，去中序里切左右）</li>
+  <li>后序 + 中序 ✔（后序末元素 = 根）</li>
+  <li>层序 + 中序 ✔</li>
+  <li><span class="bad">先序 + 后序 ✘</span>（无法确定只有一个孩子时是左还是右）</li>
+  </ul></li>
+<li>中序遍历 BST 得到<b>递增序列</b>；判 BST 就用中序 + 保存前驱比较。</li>
+<li>求树高 / 宽度：层序 + 每层计数。求 WPL、找第 k 层结点数也多用层序。</li>
+<li>非递归遍历要<b>栈</b>；层序要<b>队列</b>。线索二叉树利用空指针域，中序线索化后有前驱/后继 O(1)。</li>
+</ul>
+<div class="tip">还原题的固定动作：先定根（先序首 / 后序末）→ 在中序里数左子树长度 L → 切出左、右两段 → 递归。写答题纸就把这个「切段」表画出来，踩分点在这。</div>
+</div>
+
+<h2 id="t3">八、树、森林 ↔ 二叉树</h2>
+<div class="card">
+<ul>
+<li><b>树 → 二叉树（左孩子右兄弟）</b>：每个结点的<b>第一个孩子</b>作左孩子，<b>右兄弟</b>作右孩子。根结点没有右子树。</li>
+<li><b>森林 → 二叉树</b>：各棵树的根视为兄弟，依次挂在右链上（第一棵树的根为二叉树根）。</li>
+<li><b>二叉树 → 树/森林</b>：逆过程。若二叉树根有右子树 → 还原成<b>森林</b>；无右子树 → 还原成一棵<b>树</b>。</li>
+<li>转换后<b>先序 = 先序</b>；<b>树的后序 = 二叉树的中序</b>（森林同理）。</li>
+<li>树/森林的<b>叶结点数</b>在转换后不变（只是位置变了）。</li>
+</ul>
+<div class="card" style="background:#f8fafc;margin:8px 0">
+<b>树的性质（m 叉树）</b>
+<ul>
+<li>结点数 = 总度数 + 1；Σ(度数×结点数) + 1 = n。</li>
+<li>度为 m 的树第 i 层最多 <b>m^(i−1)</b> 个结点。</li>
+<li>高度 h 的 m 叉树最多 <b>(m^h − 1)/(m − 1)</b> 个结点。</li>
+<li>n 个结点的 m 叉树最小高度 = <b>⌈log_m(n(m−1)+1)⌉</b>。</li>
+</ul>
+</div>
+</div>
+
+<h2 id="t4">九、哈夫曼树与编码</h2>
+<div class="card">
+<ul>
+<li><b>构造</b>：每次取权值最小的两棵合并成新结点（权 = 两者之和），放回集合，重复 n−1 次。</li>
+<li><b>WPL = Σ(叶子权 × 叶子深度)</b>，哈夫曼树是 WPL 最小的二叉树（最优二叉树）。</li>
+<li>结点总数 = <b>2n₀ − 1</b>（无度为 1 的结点）；哈夫曼树中<b>没有度为 1 的结点</b>，n₁ = 0。</li>
+<li><b>哈夫曼编码</b>：左 0 右 1，得到<b>前缀编码</b>（任一编码不是另一编码的前缀），保证解码唯一。</li>
+<li>带权路径长度最小的编码 = 平均码长最短 = 压缩率最高；码长 = 叶子深度。</li>
+<li>哈夫曼树<b>不唯一</b>（等权结点左右可换），但 <b>WPL 唯一</b>；编码也不唯一，但平均码长唯一。</li>
+</ul>
+<div class="key"><b>算 WPL 的两种写法：</b>① 逐叶 Σ(权×深度)；② <b>所有非叶结点权值之和</b>（合并时产生的和全部加起来，等价且更快，考试两条都要会）。</div>
+<div class="warn"><b>易错：</b>「哈夫曼树是满二叉树」——错，是<b>严格二叉树</b>（每个非叶结点有两个孩子），但各层不必排满。</div>
+</div>
+
+<h2 id="t5">十、平衡二叉树 AVL 四种旋转</h2>
+<div class="card">
+<p><b>平衡因子 BF = 左子树高 − 右子树高</b>，AVL 要求所有结点 |BF| ≤ 1。插入后找到<b>最小不平衡子树</b>（离插入点最近的失衡祖先），对它旋转。</p>
+<table>
+<tr><th>类型</th><th>插入位置</th><th>失衡情形</th><th>操作</th></tr>
+<tr><td><b>LL</b></td><td>左孩子的左子树</td><td>BF = +2</td><td class="l"><b>右单旋</b>（一次）</td></tr>
+<tr><td><b>RR</b></td><td>右孩子的右子树</td><td>BF = −2</td><td class="l"><b>左单旋</b>（一次）</td></tr>
+<tr><td><b>LR</b></td><td>左孩子的右子树</td><td>BF = +2</td><td class="l"><b>先左旋再右旋</b>（对左孩子左旋，再对根右旋）</td></tr>
+<tr><td><b>RL</b></td><td>右孩子的左子树</td><td>BF = −2</td><td class="l"><b>先右旋再左旋</b></td></tr>
+</table>
+<div class="mono">LL  →  右旋               RR  →  左旋
+      A                       A
+     /                         \
+    B        =&gt;      B          B        =&gt;      B
+   /                  \        /                    /
+  C                    C      C                    C
+（C 上提作根，A 下沉作右孩子）        （C 上提作根，A 下沉作左孩子）
+
+LR：先对 B 左旋 → 变成 LL → 再对 A 右旋
+RL：先对 B 右旋 → 变成 RR → 再对 A 左旋</div>
+<ul>
+<li>旋转只改<b>最小不平衡子树</b>内部指针，O(1)；整棵树仍满足 BST 性质（中序不变）。</li>
+<li>AVL 查找 / 插入 / 删除均 O(log₂n)；高度 h 的 AVL 树最少结点数 N(h) = N(h−1)+N(h−2)+1（N(1)=1, N(2)=2）。</li>
+<li>插入最多<b>一次</b>旋转（单旋或双旋）即可恢复平衡；<b>删除可能沿路径多次旋转</b>，可能一直传到根。</li>
+<li>n 个结点的 AVL 树最大高度约 <b>1.44·log₂n</b>。</li>
+</ul>
+<div class="warn"><b>易错：</b>判断 LL/LR 看的是<b>插入点相对失衡祖先的路径形状</b>（左左 / 左右），不是看插入值的正负。RR、LR 的「双旋」先作用于<b>孩子</b>、再作用于<b>祖先</b>。</div>
+</div>
+
+<h2 class="h" id="s1">十一、散列表：构造 + 冲突处理</h2>
+<div class="card">
+<h3 style="margin-top:4px">1. 哈希函数</h3>
+<ul>
+<li><b>除留余数法</b>：<code>H(k) = k mod p</code>，<b>p 取 ≤ 表长 m 的最大质数</b>（或 ≤ m 且不含小于 20 的质因子的数）。</li>
+<li>其他：直接定址、数字分析、平方取中、折叠法。原则：<b>计算简单 + 分布均匀</b>。</li>
+</ul>
+<h3>2. 冲突处理</h3>
+<table>
+<tr><th>方法</th><th>做法</th><th>要点</th></tr>
+<tr><td class="l">线性探测</td><td>H(k)+1, +2, +3 …（循环）</td><td>会产生<b>堆积（聚集）</b>，ASL 变大；<b>删除需「墓碑 / 惰性删除」</b></td></tr>
+<tr><td class="l">平方探测（二次）</td><td>±1², ±2², ±3² …</td><td>减少堆积；表长取 4j+3 型质数可保证探测到全表</td></tr>
+<tr><td class="l">再散列（双散列）</td><td>H₁(k) + i·H₂(k)</td><td>分散性最好</td></tr>
+<tr><td class="l">拉链法（链地址）</td><td>同义词挂成链表</td><td>不产生堆积；<b>删除方便</b>；适合表长不确定</td></tr>
+</table>
+<div class="warn"><b>易错：</b>开放定址法<b>不能直接删除</b>（会截断探测链），必须做删除标记；拉链法没有这个问题。</div>
+</div>
+
+<h2 class="h" id="s2">十二、ASL 成功 / 失败（手算模板 + 完整例题）</h2>
+<div class="card">
+<div class="key"><b>公式（线性探测，表长 m，装填因子 α = n/m）：</b>
+<ul>
+<li>ASL<sub>成功</sub> = Σ(每个关键字的探测次数) / <b>n</b>（关键字个数）</li>
+<li>ASL<sub>失败</sub> = Σ(从每个地址探测到「空位」的探测次数) / <b>p</b>（模数；通常 p = m）</li>
+<li>探测次数都<b>含最后那一次</b>（成功时是命中那次，失败时是碰到空位那次）。</li>
+<li>α 越大 → 冲突越多 → ASL 越大；ASL 只与 α 有关，与 n、m 的绝对值无关。</li>
+</ul></div>
+
+<h3>例题：H(k)=k mod 13，m=13，依次插入</h3>
+<p><code>19, 14, 23, 01, 68, 20, 84, 27, 55, 11, 10, 79</code>（线性探测，表 0~12）</p>
+<table>
+<tr><th>地址</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th></tr>
+<tr><td><b>关键字</b></td><td>—</td><td>14</td><td>01</td><td>68</td><td>27</td><td>55</td><td>19</td><td>20</td><td>84</td><td>79</td><td>23</td><td>11</td><td>10</td></tr>
+</table>
+<p><b>成功：</b>各关键字探测次数 19→1、14→1、23→1、01→2、68→1、20→1、84→3、27→4、55→3、11→1、10→3、79→9，
+合计 <b>29</b>，ASL<sub>成功</sub> = 29/12 ≈ <b>2.42</b>。</p>
+<p><b>失败：</b>各地址探测到空位次数 —— 0 号 1 次；1~12 号依次 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2，
+合计 <b>91</b>，ASL<sub>失败</sub> = 91/13 = <b>7.0</b>。</p>
+<div class="tip">失败 ASL 的算法：从地址 i 往后数，<b>连续被占的个数 + 1</b>（+1 是最后空的那次）。若 i 本身为空，就是 1 次。除数用 <b>p</b>，不是 n。</div>
+</div>
+
+<div class="card">
+<h3 style="margin-top:4px">折半查找的 ASL（判定树法）</h3>
+<ul>
+<li>有序顺序表 n 个元素 → 判定树是平衡二叉树，h = ⌈log₂(n+1)⌉。</li>
+<li>ASL<sub>成功</sub> = (1×1 + 2×2 + 3×4 + …) / n（按层结点数×层号求和）；ASL<sub>失败</sub> = 失败结点层号之和 / (n+1)。</li>
+<li>比较次数最多 ⌈log₂(n+1)⌉，最少 1 次。仅适用<b>顺序存储 + 有序</b>，链表不行（不能随机定位中点）。</li>
+</ul>
+</div>
+
+<h2 class="h" id="self">十三、5 分钟自测（点开对答案）</h2>
+
+<details><summary>1. 稠密图求 MST 选哪个算法？复杂度？</summary><p>Prim，O(n²)，与边数无关。</p></details>
+<details><summary>2. Dijkstra 为什么不能有负权边？</summary><p>它的正确性依赖「已加入 S 的顶点 dist 不会再变小」，负权会让后面路径更短，破坏已确定的结论。</p></details>
+<details><summary>3. Floyd 的 k 为什么必须在最外层？</summary><p>k 表示「允许经过的中转点集合逐步扩大」的阶段，放内层就变成用尚未算好的值更新，结果错误。</p></details>
+<details><summary>4. n=10 的完全二叉树，叶子结点几个？高度多少？</summary><p>叶子 ⌈10/2⌉ = 5 个；高度 ⌈log₂11⌉ = 4。</p></details>
+<details><summary>5. 二叉树有 20 个叶结点，度为 2 的结点几个？总共多少结点？</summary><p>n₂ = n₀ − 1 = 19；总结点 n = n₀+n₁+n₂ = 39+n₁ ≥ 39（无度为 1 时正好 39）。</p></details>
+<details><summary>6. 先序 + 后序能唯一确定二叉树吗？</summary><p>不能。无法区分只有一个孩子时该孩子在左还是右。</p></details>
+<details><summary>7. 哈夫曼树中有度为 1 的结点吗？结点总数与叶子数的关系？</summary><p>没有；总数 = 2n₀ − 1。</p></details>
+<details><summary>8. AVL 插入后 LR 型怎么旋？</summary><p>先对失衡结点的左孩子做左旋，再对失衡结点做右旋。</p></details>
+<details><summary>9. 线性探测法删除元素要注意什么？</summary><p>不能真删（会截断探测链），要做删除标记（墓碑），查找时跳过标记继续探测。</p></details>
+<details><summary>10. 拓扑排序输出结点数少于 n 说明什么？</summary><p>图中存在环（有向图非 DAG）。</p></details>
+
+<div class="warn" style="margin-top:14px"><b>原图 3 处没认准：</b>① 左上「#抵入…」那行（像「折半插入 / 插入排序」）；② 中部一个「(m) / u0」的小框（可能是装填因子 α 或某公式）；③ 顶部标题除「数据结构」外的另一个词。<b>主人核对一下，人家好补进对应小节。</b></div>
+
+<footer>数据结构速记 · 由 12/14 手写考点单生成 · 复杂度和公式以 408 考纲为准</footer>
+</div>
+<script src="assets/schedule.js?v=6"></script>
+</body></html>
